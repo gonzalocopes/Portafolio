@@ -1,11 +1,13 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { MessageSquare, Send, Bot, User, Minimize2 } from "lucide-react";
+import { MessageSquare, Send, Bot, Minimize2 } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { useChat } from "@ai-sdk/react";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export default function AIAssistant() {
+  const { t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const [input, setInput] = useState("");
@@ -20,8 +22,6 @@ export default function AIAssistant() {
   };
 
   useEffect(() => {
-    console.log("chatHook keys:", Object.keys(chatHook));
-    console.log("Current messages:", messages);
     scrollToBottom();
   }, [messages]);
 
@@ -51,10 +51,11 @@ export default function AIAssistant() {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
             onClick={() => setIsOpen(true)}
+            aria-label={t.chat.open}
             className="fixed bottom-6 right-6 group flex items-center gap-3 z-50"
           >
             <div className="hidden md:block px-4 py-2 bg-white/10 backdrop-blur-md border border-[var(--color-neon-purple)]/50 text-white text-sm rounded-full shadow-[0_0_15px_rgba(168,85,247,0.3)] whitespace-nowrap overflow-hidden transition-all duration-300 opacity-0 group-hover:opacity-100 translate-x-4 group-hover:translate-x-0">
-              ¡Habla con mi IA! ✨
+              {t.chat.cta}
             </div>
             <div className="p-4 rounded-full bg-[var(--color-neon-purple)] text-white shadow-[0_0_20px_var(--color-neon-purple)] group-hover:shadow-[0_0_30px_var(--color-neon-purple)] group-hover:-translate-y-1 transition-all duration-300 flex items-center justify-center">
               <MessageSquare className="w-6 h-6 animate-pulse" />
@@ -82,11 +83,12 @@ export default function AIAssistant() {
                   <h3 className="font-bold text-white flex items-center gap-2">
                     Gonza AI <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
                   </h3>
-                  <p className="text-xs text-gray-400">Asistente Virtual</p>
+                  <p className="text-xs text-gray-400">{t.chat.subtitle}</p>
                 </div>
               </div>
               <button 
                 onClick={() => setIsOpen(false)}
+                aria-label={t.chat.close}
                 className="p-2 rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
               >
                 <Minimize2 className="w-4 h-4" />
@@ -97,7 +99,7 @@ export default function AIAssistant() {
             <div className="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar bg-black/20">
               <div className="flex justify-start">
                 <div className="max-w-[80%] rounded-2xl p-3 bg-white/5 border border-white/10 text-gray-200 rounded-bl-none">
-                  <p className="text-sm leading-relaxed whitespace-pre-wrap">¡Hola! Soy Gonza AI, el asistente virtual de Gonzalo. ¿En qué te puedo ayudar hoy? Pregúntame sobre su experiencia, proyectos o cómo contactarlo.</p>
+                  <p className="text-sm leading-relaxed whitespace-pre-wrap">{t.chat.greeting}</p>
                 </div>
               </div>
               {messages.map((msg) => (
@@ -108,7 +110,7 @@ export default function AIAssistant() {
                       : "bg-white/5 border border-white/10 text-gray-200 rounded-bl-none"
                   }`}>
                     <p className="text-sm leading-relaxed whitespace-pre-wrap">
-                      {msg.parts?.map((part: any) => part.type === 'text' ? part.text : '').join('') || (msg as any).content || ""}
+                      {msg.parts?.map((part) => (part.type === "text" ? part.text : "")).join("") || ""}
                     </p>
                   </div>
                 </div>
@@ -134,7 +136,7 @@ export default function AIAssistant() {
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Pregúntame algo..."
+                  placeholder={t.chat.placeholder}
                   className="w-full bg-white/5 border border-white/10 rounded-full pl-4 pr-12 py-2 text-sm text-white focus:outline-none focus:border-[var(--color-neon-blue)]/50 transition-colors"
                 />
                 <button 

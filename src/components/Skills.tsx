@@ -1,49 +1,20 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export default function Skills() {
-  const skillCategories = [
-    {
-      title: "Frontend",
-      skills: ["React.js", "React Native", "Next.js", "JavaScript", "TypeScript", "HTML", "CSS", "Bootstrap", "WordPress", "Expo"],
-      color: "var(--color-neon-blue)"
-    },
-    {
-      title: "Backend",
-      skills: ["Python", "FastAPI", "Django", "Java", "Spring Boot", "Node.js", "NestJS", "PHP", "Express", "REST APIs", "WebServices"],
-      color: "var(--color-neon-purple)"
-    },
-    {
-      title: "IA",
-      skills: ["LLMs", "OpenAI API", "RAG", "LangChain", "LangGraph", "Embeddings", "Qdrant", "AI Agents", "n8n", "Prompt Engineering", "Semantic Search", "Document Processing"],
-      color: "#ec4899" // pink-500
-    },
-    {
-      title: "DevOps",
-      skills: ["Docker", "Docker Compose", "Kubernetes", "Azure", "AWS (EC2, S3)", "Git", "GitHub", "CI/CD", "Linux"],
-      color: "#34d399" // emerald-400
-    },
-    {
-      title: "Databases",
-      skills: ["SQL Server", "MySQL", "PostgreSQL", "SQLite"],
-      color: "#fbbf24" // amber-400
-    },
-    {
-      title: "Tools",
-      skills: ["Postman", "SoapUI", "Selenium", "VS Code", "antigravity", "Eclipse"],
-      color: "#9ca3af" // gray-400
-    }
-  ];
+  const { t } = useLanguage();
+  const skillCategories = t.skills.categories;
 
   return (
     <section id="skills" className="py-24 relative bg-black/50">
       <div className="container mx-auto px-6 max-w-6xl">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Technical <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-neon-blue)] to-[var(--color-neon-purple)]">Arsenal</span>
+            {t.skills.titleA} <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-neon-blue)] to-[var(--color-neon-purple)]">{t.skills.titleB}</span>
           </h2>
-          <p className="text-gray-400 font-mono">My toolkit for building scalable software and AI solutions.</p>
+          <p className="text-gray-400 font-mono">{t.skills.subtitle}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

@@ -3,47 +3,13 @@
 import { motion } from "framer-motion";
 import { Briefcase, Calendar, ChevronRight, GraduationCap } from "lucide-react";
 import { useState } from "react";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export default function Experience() {
   const [hoveredNode, setHoveredNode] = useState<number | null>(null);
 
-  const experiences = [
-    {
-      company: "Workgroup",
-      role: "Desarrollador Full Stack - Soporte WebServices",
-      date: "Sep 2023 – Mar 2026",
-      type: "work",
-      achievements: [
-        "Desarrollo de aplicaciones web y móviles con React, Next.js, Python (FastAPI), Java y PHP.",
-        "Desarrollo e integración de APIs REST y WebServices.",
-        "Migración, actualización y refactorización de aplicaciones.",
-        "Automatización de procesos con Python y Selenium.",
-        "Despliegues con Docker, Kubernetes y Microsoft Azure.",
-        "Soporte en producción, análisis de logs y monitoreo de servicios.",
-        "Guardias pasivas y resolución de incidentes.",
-        "Optimización de rendimiento en frontend, backend y bases de datos."
-      ]
-    },
-    {
-      company: "Universidad Nacional Guillermo Brown",
-      role: "Tecnicatura en Programación",
-      date: "2022 - 2025 | Graduado",
-      type: "education",
-      achievements: [
-        "Carrera finalizada.",
-        "Formación intensiva en desarrollo de software, algoritmos, bases de datos y gestión de proyectos tecnológicos."
-      ]
-    },
-    {
-      company: "Udemy",
-      role: "Desarrollo Web Completo con HTML, CSS, JavaScript y React.js",
-      date: "2023",
-      type: "education",
-      achievements: [
-        "Curso completado con éxito."
-      ]
-    }
-  ];
+  const { t } = useLanguage();
+  const experiences = t.experience.items;
 
   return (
     <section id="experience" className="py-24 relative">
@@ -51,14 +17,14 @@ export default function Experience() {
         <div className="flex items-center gap-4 mb-16 justify-end">
           <div className="flex-1 h-px bg-gradient-to-l from-[var(--color-neon-purple)]/50 to-transparent"></div>
           <h2 className="text-4xl md:text-5xl font-bold text-right">
-            Experience <span className="text-transparent bg-clip-text bg-gradient-to-l from-[var(--color-neon-purple)] to-[var(--color-neon-blue)]">& Education</span>
+            {t.experience.titleA} <span className="text-transparent bg-clip-text bg-gradient-to-l from-[var(--color-neon-purple)] to-[var(--color-neon-blue)]">{t.experience.titleB}</span>
           </h2>
         </div>
 
         <div className="relative border-l border-white/10 ml-4 md:ml-8 space-y-12 pb-8">
           {experiences.map((exp, idx) => (
             <motion.div
-              key={idx}
+              key={exp.company}
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: idx * 0.2 }}
@@ -84,13 +50,29 @@ export default function Experience() {
                       )}
                       {exp.role}
                     </h3>
-                    <h4 className="text-xl text-gray-400 font-mono">{exp.company}</h4>
+                    <h4 className="text-xl text-gray-400 font-mono">
+                      {exp.company}
+                      {exp.location && <span className="text-sm text-gray-500"> · {exp.location}</span>}
+                    </h4>
                   </div>
                   <div className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-sm text-[var(--color-neon-purple)] font-semibold shrink-0">
                     <Calendar className="w-4 h-4" />
                     {exp.date}
                   </div>
                 </div>
+
+                {exp.highlights && (
+                  <div className="relative z-10 grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+                    {exp.highlights.map((h) => (
+                      <div key={h.label} className="rounded-xl bg-white/5 border border-white/10 p-3 text-center">
+                        <div className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-neon-blue)] to-[var(--color-neon-purple)]">
+                          {h.value}
+                        </div>
+                        <div className="text-xs text-gray-400 mt-1">{h.label}</div>
+                      </div>
+                    ))}
+                  </div>
+                )}
 
                 <ul className="relative z-10 space-y-3">
                   {exp.achievements.map((ach, i) => (
@@ -107,6 +89,16 @@ export default function Experience() {
                     </motion.li>
                   ))}
                 </ul>
+
+                {exp.tech && (
+                  <div className="relative z-10 flex flex-wrap gap-2 mt-6">
+                    {exp.tech.map((t) => (
+                      <span key={t} className="text-xs font-mono px-2 py-1 bg-white/5 rounded text-[var(--color-neon-purple)] border border-[var(--color-neon-purple)]/20">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
             </motion.div>
           ))}
