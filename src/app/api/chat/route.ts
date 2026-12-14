@@ -23,7 +23,7 @@ export async function POST(req: Request) {
 
     Experiencia Laboral:
     1. Desarrollador Backend - Scraping y Datos en Magnar (Remoto, Ene 2026 - Dic 2026):
-       - Desarrolló más de 40 scrapers y pipelines de ingesta de datos legales (normativa y jurisprudencia) de 10 países de Latinoamérica con TypeScript y Node.js.
+       - Desarrolló más de 40 scrapers y pipelines de ingesta de datos legales (normativa y jurisprudencia) de 7 países de Latinoamérica (México, Argentina, Brasil, Perú, Colombia, Chile y República Dominicana) con TypeScript y Node.js.
        - Procesó más de 1,18 millones de documentos de un tribunal con 100% de cobertura, y realizó backfills de 1,3 millones de documentos con 35 workers en paralelo, checkpoints y reanudación.
        - Desplegó y operó los procesos en AWS (ECS Fargate, S3, EFS) con Docker y CI/CD en GitHub Actions.
        - Concurrencia controlada, reintentos con backoff, timeouts y manejo de errores por registro.

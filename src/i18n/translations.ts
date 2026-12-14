@@ -82,7 +82,7 @@ export const translations: Record<Lang, Translation> = {
         "más de 40 scrapers",
         " y pipelines de ingesta que procesaron ",
         "más de 1 millón de documentos",
-        " legales de 10 países de Latinoamérica, desplegados en AWS.",
+        " legales de 7 países de Latinoamérica, desplegados en AWS.",
       ],
       p3: "Antes, desarrollé aplicaciones web y móviles, APIs REST y WebServices, y di soporte en producción con Docker, Kubernetes y Azure. Trabajo con metodologías ágiles, revisión de código, CI/CD y desarrollo asistido por IA.",
       cards: [
@@ -104,12 +104,12 @@ export const translations: Record<Lang, Translation> = {
           type: "work",
           highlights: [
             { value: "40+", label: "scrapers en producción" },
-            { value: "10", label: "países de LATAM" },
+            { value: "7", label: "países de LATAM" },
             { value: "1,18M", label: "documentos · 100% cobertura" },
             { value: "35", label: "workers en paralelo" },
           ],
           achievements: [
-            "Desarrollé más de 40 scrapers y pipelines de ingesta de datos legales (normativa y jurisprudencia) de 10 países de Latinoamérica con TypeScript y Node.js.",
+            "Desarrollé más de 40 scrapers y pipelines de ingesta de datos legales (normativa y jurisprudencia) de 7 países de Latinoamérica (México, Argentina, Brasil, Perú, Colombia, Chile y República Dominicana) con TypeScript y Node.js.",
             "Procesé más de 1,18 millones de documentos de un tribunal con 100 % de cobertura, y realicé backfills de 1,3 millones de documentos con 35 workers en paralelo, checkpoints y reanudación.",
             "Desplegué y operé los procesos en AWS (ECS Fargate, S3, EFS) con Docker y CI/CD en GitHub Actions.",
             "Implementé concurrencia controlada, reintentos con backoff, timeouts y manejo de errores por registro para procesos estables en producción.",
@@ -223,7 +223,7 @@ export const translations: Record<Lang, Translation> = {
         "40+ scrapers",
         " and ingestion pipelines that processed ",
         "over 1 million legal documents",
-        " from 10 Latin American countries, deployed on AWS.",
+        " from 7 Latin American countries, deployed on AWS.",
       ],
       p3: "Before that, I developed web and mobile applications, REST APIs and WebServices, and provided production support with Docker, Kubernetes and Azure. I work with agile methodologies, code review, CI/CD and AI-assisted development.",
       cards: [
@@ -245,12 +245,12 @@ export const translations: Record<Lang, Translation> = {
           type: "work",
           highlights: [
             { value: "40+", label: "scrapers in production" },
-            { value: "10", label: "LATAM countries" },
+            { value: "7", label: "LATAM countries" },
             { value: "1.18M", label: "documents · 100% coverage" },
             { value: "35", label: "parallel workers" },
           ],
           achievements: [
-            "Built 40+ scrapers and data ingestion pipelines for legal data (regulations and case law) from 10 Latin American countries using TypeScript and Node.js.",
+            "Built 40+ scrapers and data ingestion pipelines for legal data (regulations and case law) from 7 Latin American countries (Mexico, Argentina, Brazil, Peru, Colombia, Chile and the Dominican Republic) using TypeScript and Node.js.",
             "Processed over 1.18 million documents from a court with 100% coverage, and ran backfills of 1.3 million documents with 35 parallel workers, checkpoints and resumability.",
             "Deployed and operated the pipelines on AWS (ECS Fargate, S3, EFS) with Docker and CI/CD on GitHub Actions.",
             "Implemented controlled concurrency, retries with backoff, timeouts and per-record error handling for stable production processes.",
