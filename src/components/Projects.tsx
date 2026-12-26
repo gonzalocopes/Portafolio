@@ -51,7 +51,7 @@ const ProjectCard = ({ project, idx }: { project: Project; idx: number }) => {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: idx * 0.1 }}
       viewport={{ once: true }}
-      className="perspective-1000"
+      className="perspective-[1000px]"
     >
       <motion.div
         ref={ref}
@@ -108,6 +108,12 @@ const ProjectCard = ({ project, idx }: { project: Project; idx: number }) => {
 export default function Projects() {
   const { t } = useLanguage();
   const projectData: Omit<Project, "title" | "desc">[] = [
+    {
+      tech: ["Full Stack", "Web App", "Marketplace"],
+      github: "#",
+      demo: "https://choferya.com.ar/",
+      img: "/imagenes/choferya.png"
+    },
     {
       tech: ["Python", "LangChain", "OpenAI", "Vector DB"],
       github: "#",
@@ -200,7 +206,7 @@ export default function Projects() {
           <div className="flex-1 h-px bg-gradient-to-r from-[var(--color-neon-blue)]/50 to-transparent"></div>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 perspective-1000">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 perspective-[1000px]">
           {projects.map((proj, idx) => (
             <ProjectCard key={proj.demo + proj.github + idx} project={proj} idx={idx} />
           ))}

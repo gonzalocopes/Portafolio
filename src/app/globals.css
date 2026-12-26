@@ -59,6 +59,19 @@ body {
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
 }
 
+.glow-text {
+  text-shadow: 0 0 18px rgba(0, 240, 255, 0.35);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(176, 38, 255, 0.4);
+  border-radius: 9999px;
+}
+
 /* Scrollbar styles */
 ::-webkit-scrollbar {
   width: 8px;

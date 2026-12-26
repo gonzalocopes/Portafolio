@@ -16,7 +16,7 @@ export default function Hero() {
       setText(fullText.substring(0, i));
       i++;
       if (i > fullText.length) clearInterval(timer);
-    }, 100);
+    }, 40);
     return () => clearInterval(timer);
   }, [fullText]);
 
@@ -52,7 +52,7 @@ export default function Hero() {
           Gonzalo <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-neon-purple)] to-[var(--color-neon-blue)]">Copes</span>
         </motion.h1>
 
-        <div className="h-12 mb-4">
+        <div className="min-h-12 mb-4">
           <p className="text-xl md:text-3xl font-mono text-gray-400">
             &gt; {text}<span className="inline-block w-3 h-6 ml-1 bg-[var(--color-neon-blue)] animate-blink"></span>
           </p>
@@ -61,7 +61,7 @@ export default function Hero() {
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
+          transition={{ duration: 0.8, delay: 0.5 }}
           className="max-w-2xl mx-auto text-gray-400 text-base md:text-lg mb-8"
         >
           {t.hero.summary}
@@ -70,7 +70,7 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1.5 }}
+          transition={{ duration: 0.8, delay: 0.7 }}
           className="flex flex-wrap justify-center gap-3 text-sm text-gray-400 mb-12 font-mono"
         >
           {t.hero.techs.map((tech) => (
@@ -83,7 +83,7 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1 }}
+          transition={{ duration: 0.8, delay: 0.85 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4"
         >
           <a href="#projects" className="px-8 py-4 rounded-full bg-[var(--color-neon-purple)] text-white font-bold hover:shadow-[0_0_20px_var(--color-neon-purple)] transition-all duration-300 transform hover:-translate-y-1">

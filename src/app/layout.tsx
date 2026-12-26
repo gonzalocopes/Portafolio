@@ -14,12 +14,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Gonzalo Copes | Full Stack Developer",
-  description: "Portfolio de Gonzalo Copes - Full Stack Developer con +3 años de experiencia en TypeScript, Node.js, Python y React. Scraping, pipelines de datos a gran escala, AWS y Azure. Disponible para nuevas oportunidades.",
-  keywords: ["Gonzalo Copes", "Full Stack Developer", "Desarrollador Backend", "Frontend", "TypeScript", "Node.js", "Python", "React", "Next.js", "Web Scraping", "Data Engineering", "AWS", "Buenos Aires"],
+  title: "Gonzalo Copes | Backend / Full Stack Developer · AI Engineer",
+  description: "Portfolio de Gonzalo Copes - Desarrollador Backend / Full Stack con +3 años de experiencia en TypeScript, Node.js, Python, Java, PHP, React y Next.js. Más de 100 scrapers, pipelines de datos a gran escala (1M+ documentos), AWS y Azure.",
+  keywords: ["Gonzalo Copes", "Backend Developer", "Full Stack Developer", "Desarrollador Backend", "Frontend", "TypeScript", "Node.js", "Python", "React", "Next.js", "Web Scraping", "Data Engineering", "AWS", "Azure", "Buenos Aires"],
   openGraph: {
-    title: "Gonzalo Copes | Full Stack Developer",
-    description: "TypeScript, Node.js, Python, React · Scraping y Data Engineering · AWS y Azure. Disponible para nuevas oportunidades.",
+    title: "Gonzalo Copes | Backend / Full Stack Developer · AI Engineer",
+    description: "TypeScript, Node.js, Python, React · 100+ scrapers y Data Engineering · AWS y Azure. Disponible para nuevas oportunidades.",
     url: "https://portafolio-gonzalo-copes.netlify.app",
     siteName: "Gonzalo Copes",
     locale: "es_AR",

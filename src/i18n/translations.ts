@@ -32,6 +32,11 @@ export type Translation = {
     p1: [string, string, string];
     p2: [string, string, string, string, string];
     p3: string;
+    p4: string;
+    locationLabel: string;
+    locationValue: string;
+    languagesLabel: string;
+    languagesValue: string;
     cards: { title: string; desc: string }[];
   };
   experience: { titleA: string; titleB: string; items: Experience[] };
@@ -42,6 +47,13 @@ export type Translation = {
     categories: { title: string; skills: string[]; color: string }[];
   };
   projects: { titleA: string; titleB: string; code: string; demo: string; private: string; items: ProjectText[] };
+  footer: {
+    role: string;
+    location: string;
+    languages: string;
+    rights: string;
+    downloadCv: string;
+  };
   chat: { cta: string; subtitle: string; greeting: string; placeholder: string; open: string; close: string };
 };
 
@@ -49,6 +61,7 @@ const magnarTech = ["TypeScript", "Node.js", "Puppeteer", "Cheerio", "Axios", "p
 const workgroupTech = ["React", "Next.js", "Python", "FastAPI", "Java", "PHP", "SQL Server", "Docker", "Kubernetes", "Azure", "Selenium"];
 
 const colors = {
+  languages: "#38bdf8",
   backend: "var(--color-neon-purple)",
   data: "#f97316",
   frontend: "var(--color-neon-blue)",
@@ -63,10 +76,10 @@ export const translations: Record<Lang, Translation> = {
     nav: { about: "Sobre mí", experience: "Experiencia", skills: "Skills", projects: "Proyectos", contact: "Contacto", switchTo: "Switch to English" },
     hero: {
       available: "Disponible para nuevas oportunidades · Remoto / Híbrido",
-      role: "Full Stack Developer",
+      role: "Backend / Full Stack Developer · AI Engineer",
       summary:
-        "+3 años construyendo aplicaciones web de punta a punta: frontend, backend y pipelines de datos. Último año: 40+ scrapers y más de 1 millón de documentos procesados en producción sobre AWS.",
-      techs: ["TypeScript", "Node.js", "Python", "React", "Next.js", "AWS", "Scraping & Data", "AI"],
+        "+3 años construyendo aplicaciones web, APIs y pipelines de datos. En el último año desarrollé más de 100 scrapers que procesaron más de 1 millón de documentos de 10 países de LATAM, en producción sobre AWS.",
+      techs: ["TypeScript", "Node.js", "Python", "Java", "React", "Next.js", "AWS", "Scraping & Data", "AI Agents"],
       exploreProjects: "Explorar Proyectos",
       talkToMe: "Hablar Conmigo",
       downloadCv: "Descargar CV",
@@ -76,20 +89,25 @@ export const translations: Record<Lang, Translation> = {
     about: {
       titleA: "Sobre",
       titleB: "Mí",
-      p1: ["Soy Desarrollador Full Stack con ", "más de 3 años de experiencia", " en React, Next.js, TypeScript, Node.js, Python, Java y PHP, con foco fuerte en backend y datos."],
+      p1: ["Soy Desarrollador Backend y Full Stack con ", "más de 3 años de experiencia", " en TypeScript, Node.js, Python, Java, PHP, React y Next.js."],
       p2: [
         "En el último año construí ",
-        "más de 40 scrapers",
+        "más de 100 scrapers",
         " y pipelines de ingesta que procesaron ",
         "más de 1 millón de documentos",
-        " legales de 7 países de Latinoamérica, desplegados en AWS.",
+        " legales de 10 países de Latinoamérica, desplegados en AWS.",
       ],
-      p3: "Antes, desarrollé aplicaciones web y móviles, APIs REST y WebServices, y di soporte en producción con Docker, Kubernetes y Azure. Trabajo con metodologías ágiles, revisión de código, CI/CD y desarrollo asistido por IA.",
+      p3: "Además, cuento con experiencia en desarrollo de aplicaciones web y móviles, APIs REST y WebServices (SOAP), automatización de procesos, procesamiento de PDF, calidad de datos y soporte en producción con Docker, Kubernetes y Microsoft Azure. Trabajo con metodologías ágiles, revisión de código, CI/CD y desarrollo asistido por IA.",
+      p4: "Diseñé agentes de IA que generan scrapers completos. Hoy busco oportunidades como Backend o Full Stack Developer, en remoto o híbrido.",
+      locationLabel: "Ubicación",
+      locationValue: "Buenos Aires, Argentina",
+      languagesLabel: "Idiomas",
+      languagesValue: "Español: Nativo · Inglés: Intermedio (B1)",
       cards: [
         { title: "Backend & Cloud", desc: "TypeScript, Node.js, Python, Java y PHP. Docker en AWS y Azure con CI/CD." },
         { title: "Scraping & Datos", desc: "Pipelines de ingesta a gran escala, procesamiento de PDF y calidad de datos." },
-        { title: "Integración de IA", desc: "LLMs, RAG, LangChain, agentes e integraciones de IA generativa." },
-        { title: "Frontend", desc: "React, Next.js y React Native para UIs web y móviles modernas." },
+        { title: "Integración de IA", desc: "LLMs, RAG, LangChain, LangGraph, Qdrant y agentes de IA." },
+        { title: "Frontend & Mobile", desc: "React, Next.js y React Native para UIs web y móviles modernas." },
       ],
     },
     experience: {
@@ -103,13 +121,13 @@ export const translations: Record<Lang, Translation> = {
           location: "Remoto",
           type: "work",
           highlights: [
-            { value: "40+", label: "scrapers en producción" },
-            { value: "7", label: "países de LATAM" },
+            { value: "100+", label: "scrapers en producción" },
+            { value: "10", label: "países de LATAM" },
             { value: "1,18M", label: "documentos · 100% cobertura" },
             { value: "35", label: "workers en paralelo" },
           ],
           achievements: [
-            "Desarrollé más de 40 scrapers y pipelines de ingesta de datos legales (normativa y jurisprudencia) de 7 países de Latinoamérica (México, Argentina, Brasil, Perú, Colombia, Chile y República Dominicana) con TypeScript y Node.js.",
+            "Desarrollé más de 100 scrapers y pipelines de ingesta de datos legales (normativa y jurisprudencia) de 10 países de Latinoamérica con TypeScript y Node.js.",
             "Procesé más de 1,18 millones de documentos de un tribunal con 100 % de cobertura, y realicé backfills de 1,3 millones de documentos con 35 workers en paralelo, checkpoints y reanudación.",
             "Desplegué y operé los procesos en AWS (ECS Fargate, S3, EFS) con Docker y CI/CD en GitHub Actions.",
             "Implementé concurrencia controlada, reintentos con backoff, timeouts y manejo de errores por registro para procesos estables en producción.",
@@ -147,7 +165,7 @@ export const translations: Record<Lang, Translation> = {
         },
         {
           company: "Udemy",
-          role: "Desarrollo Web Completo con HTML, CSS, JavaScript y React.js",
+          role: "Desarrollo Web Completo con HTML, CSS, JavaScript y React",
           date: "2023",
           type: "education",
           achievements: ["Curso completado con éxito."],
@@ -157,15 +175,16 @@ export const translations: Record<Lang, Translation> = {
     skills: {
       titleA: "Arsenal",
       titleB: "Técnico",
-      subtitle: "Mis herramientas para construir software escalable y soluciones con IA.",
+      subtitle: "Mis herramientas para construir software escalable, pipelines de datos y soluciones con IA.",
       categories: [
-        { title: "Backend", color: colors.backend, skills: ["TypeScript", "Node.js", "Express", "NestJS", "Python", "FastAPI", "Django", "Java", "Spring Boot", "PHP", "REST APIs", "WebServices"] },
-        { title: "Datos & Scraping", color: colors.data, skills: ["Web Scraping", "Puppeteer", "Cheerio", "Selenium", "Axios", "ETL", "Pipelines de ingesta", "Procesamiento de PDF", "pdf-lib", "Deduplicación", "Calidad de datos"] },
-        { title: "Frontend", color: colors.frontend, skills: ["React", "Next.js", "React Native", "Expo", "JavaScript", "TypeScript", "HTML", "CSS", "Bootstrap", "WordPress"] },
-        { title: "IA", color: colors.ai, skills: ["LLMs", "OpenAI API", "RAG", "LangChain", "LangGraph", "Embeddings", "Qdrant", "AI Agents", "n8n", "Prompt Engineering", "Claude Code"] },
+        { title: "Lenguajes", color: colors.languages, skills: ["TypeScript", "JavaScript", "Python", "Java", "PHP", "SQL", "HTML", "CSS"] },
+        { title: "Backend", color: colors.backend, skills: ["Node.js", "Express", "NestJS", "FastAPI", "Django", "Spring Boot", "APIs REST", "WebServices"] },
+        { title: "Datos & Scraping", color: colors.data, skills: ["Web Scraping", "Puppeteer", "Selenium", "Cheerio", "Axios", "ETL", "Pipelines de ingesta", "Procesamiento de PDF", "pdf-lib", "Deduplicación", "Calidad de datos"] },
+        { title: "Frontend", color: colors.frontend, skills: ["React", "Next.js", "React Native", "Expo", "Bootstrap", "WordPress"] },
+        { title: "Inteligencia Artificial", color: colors.ai, skills: ["LLMs", "OpenAI API", "RAG", "LangChain", "LangGraph", "Embeddings", "Qdrant", "Agentes de IA", "n8n", "Prompt Engineering", "Claude Code"] },
         { title: "Cloud & DevOps", color: colors.cloud, skills: ["AWS (ECS Fargate, S3, EFS, EC2)", "Microsoft Azure", "Docker", "Docker Compose", "Kubernetes", "CI/CD", "GitHub Actions", "Git", "Linux"] },
-        { title: "Bases de datos", color: colors.db, skills: ["PostgreSQL", "MySQL", "SQL Server", "SQLite"] },
-        { title: "Herramientas & Metodologías", color: colors.tools, skills: ["Postman", "SoapUI", "VS Code", "Agile", "Scrum", "Kanban", "Revisión de código"] },
+        { title: "Bases de datos", color: colors.db, skills: ["PostgreSQL", "MySQL", "Microsoft SQL Server", "SQLite"] },
+        { title: "Herramientas & Metodologías", color: colors.tools, skills: ["Postman", "SoapUI", "Visual Studio Code", "Agile", "Scrum", "Kanban", "Revisión de código"] },
       ],
     },
     projects: {
@@ -175,6 +194,7 @@ export const translations: Record<Lang, Translation> = {
       demo: "Ver Demo",
       private: "Proyecto privado",
       items: [
+        { title: "ChoferYa", desc: "Plataforma para alquilar un auto o moto para trabajar en Uber, DiDi, Cabify, Rappi o PedidosYa, o encontrar choferes verificados para tu vehículo. En toda Argentina y sin intermediarios en el pago." },
         { title: "IA Documentos (RAG)", desc: "Sistema inteligente para consulta y análisis de documentos utilizando Inteligencia Artificial (LLMs, RAG) permitiendo búsquedas semánticas." },
         { title: "Gestión de Ventas - Saphirus", desc: "Sistema integral de punto de venta y gestión de stock con arquitectura Offline-First. Permite operar sin internet y sincroniza con la nube automáticamente al reconectar." },
         { title: "Stockeate", desc: "App mobile de stock que escanea productos directamente en el celular, lee y genera remitos en tiempo real conectado a múltiples sucursales." },
@@ -190,6 +210,13 @@ export const translations: Record<Lang, Translation> = {
         { title: "Punto de Venta", desc: "App en Java para registrar productos y ventas en un comercio con control local de stock." },
       ],
     },
+    footer: {
+      role: "Backend / Full Stack Developer · Scraping & Data Engineering",
+      location: "Buenos Aires, Argentina",
+      languages: "Español (Nativo) · Inglés (B1)",
+      rights: "Todos los derechos reservados.",
+      downloadCv: "Descargar CV",
+    },
     chat: {
       cta: "¡Habla con mi IA! ✨",
       subtitle: "Asistente Virtual",
@@ -204,10 +231,10 @@ export const translations: Record<Lang, Translation> = {
     nav: { about: "About", experience: "Experience", skills: "Skills", projects: "Projects", contact: "Contact Me", switchTo: "Cambiar a español" },
     hero: {
       available: "Open to new opportunities · Remote / Hybrid",
-      role: "Full Stack Developer",
+      role: "Backend / Full Stack Developer · AI Engineer",
       summary:
-        "3+ years building web applications end to end: frontend, backend and data pipelines. Last year: 40+ scrapers and over 1 million documents processed in production on AWS.",
-      techs: ["TypeScript", "Node.js", "Python", "React", "Next.js", "AWS", "Scraping & Data", "AI"],
+        "3+ years building web applications, APIs and data pipelines. Over the last year I built 100+ scrapers that processed over 1 million documents from 10 LATAM countries, in production on AWS.",
+      techs: ["TypeScript", "Node.js", "Python", "Java", "React", "Next.js", "AWS", "Scraping & Data", "AI Agents"],
       exploreProjects: "Explore Projects",
       talkToMe: "Talk to Me",
       downloadCv: "Download CV",
@@ -217,20 +244,25 @@ export const translations: Record<Lang, Translation> = {
     about: {
       titleA: "About",
       titleB: "Me",
-      p1: ["I'm a Full Stack Developer with ", "3+ years of experience", " in React, Next.js, TypeScript, Node.js, Python, Java and PHP, with a strong focus on backend and data."],
+      p1: ["I'm a Backend and Full Stack Developer with ", "3+ years of experience", " in TypeScript, Node.js, Python, Java, PHP, React and Next.js."],
       p2: [
         "Over the last year I built ",
-        "40+ scrapers",
+        "100+ scrapers",
         " and ingestion pipelines that processed ",
         "over 1 million legal documents",
-        " from 7 Latin American countries, deployed on AWS.",
+        " from 10 Latin American countries, deployed on AWS.",
       ],
-      p3: "Before that, I developed web and mobile applications, REST APIs and WebServices, and provided production support with Docker, Kubernetes and Azure. I work with agile methodologies, code review, CI/CD and AI-assisted development.",
+      p3: "I also have experience building web and mobile applications, REST APIs and WebServices (SOAP), process automation, PDF processing, data quality, and production support with Docker, Kubernetes and Microsoft Azure. I work with agile methodologies, code review, CI/CD and AI-assisted development.",
+      p4: "I designed AI agents that generate complete scrapers. I'm currently looking for Backend or Full Stack Developer opportunities, remote or hybrid.",
+      locationLabel: "Location",
+      locationValue: "Buenos Aires, Argentina",
+      languagesLabel: "Languages",
+      languagesValue: "Spanish: Native · English: Intermediate (B1)",
       cards: [
         { title: "Backend & Cloud", desc: "TypeScript, Node.js, Python, Java and PHP. Docker on AWS and Azure with CI/CD." },
         { title: "Scraping & Data", desc: "Large-scale ingestion pipelines, PDF processing and data quality." },
-        { title: "AI Integration", desc: "LLMs, RAG, LangChain, agents and generative AI integrations." },
-        { title: "Frontend", desc: "React, Next.js and React Native for modern web and mobile UIs." },
+        { title: "AI Integration", desc: "LLMs, RAG, LangChain, LangGraph, Qdrant and AI agents." },
+        { title: "Frontend & Mobile", desc: "React, Next.js and React Native for modern web and mobile UIs." },
       ],
     },
     experience: {
@@ -244,13 +276,13 @@ export const translations: Record<Lang, Translation> = {
           location: "Remote",
           type: "work",
           highlights: [
-            { value: "40+", label: "scrapers in production" },
-            { value: "7", label: "LATAM countries" },
+            { value: "100+", label: "scrapers in production" },
+            { value: "10", label: "LATAM countries" },
             { value: "1.18M", label: "documents · 100% coverage" },
             { value: "35", label: "parallel workers" },
           ],
           achievements: [
-            "Built 40+ scrapers and data ingestion pipelines for legal data (regulations and case law) from 7 Latin American countries (Mexico, Argentina, Brazil, Peru, Colombia, Chile and the Dominican Republic) using TypeScript and Node.js.",
+            "Built 100+ scrapers and data ingestion pipelines for legal data (regulations and case law) from 10 Latin American countries using TypeScript and Node.js.",
             "Processed over 1.18 million documents from a court with 100% coverage, and ran backfills of 1.3 million documents with 35 parallel workers, checkpoints and resumability.",
             "Deployed and operated the pipelines on AWS (ECS Fargate, S3, EFS) with Docker and CI/CD on GitHub Actions.",
             "Implemented controlled concurrency, retries with backoff, timeouts and per-record error handling for stable production processes.",
@@ -288,7 +320,7 @@ export const translations: Record<Lang, Translation> = {
         },
         {
           company: "Udemy",
-          role: "Complete Web Development with HTML, CSS, JavaScript and React.js",
+          role: "Complete Web Development with HTML, CSS, JavaScript and React",
           date: "2023",
           type: "education",
           achievements: ["Course successfully completed."],
@@ -298,15 +330,16 @@ export const translations: Record<Lang, Translation> = {
     skills: {
       titleA: "Technical",
       titleB: "Arsenal",
-      subtitle: "My toolkit for building scalable software and AI solutions.",
+      subtitle: "My toolkit for building scalable software, data pipelines and AI solutions.",
       categories: [
-        { title: "Backend", color: colors.backend, skills: ["TypeScript", "Node.js", "Express", "NestJS", "Python", "FastAPI", "Django", "Java", "Spring Boot", "PHP", "REST APIs", "WebServices"] },
-        { title: "Data & Scraping", color: colors.data, skills: ["Web Scraping", "Puppeteer", "Cheerio", "Selenium", "Axios", "ETL", "Ingestion pipelines", "PDF processing", "pdf-lib", "Deduplication", "Data quality"] },
-        { title: "Frontend", color: colors.frontend, skills: ["React", "Next.js", "React Native", "Expo", "JavaScript", "TypeScript", "HTML", "CSS", "Bootstrap", "WordPress"] },
-        { title: "AI", color: colors.ai, skills: ["LLMs", "OpenAI API", "RAG", "LangChain", "LangGraph", "Embeddings", "Qdrant", "AI Agents", "n8n", "Prompt Engineering", "Claude Code"] },
+        { title: "Languages", color: colors.languages, skills: ["TypeScript", "JavaScript", "Python", "Java", "PHP", "SQL", "HTML", "CSS"] },
+        { title: "Backend", color: colors.backend, skills: ["Node.js", "Express", "NestJS", "FastAPI", "Django", "Spring Boot", "REST APIs", "WebServices"] },
+        { title: "Data & Scraping", color: colors.data, skills: ["Web Scraping", "Puppeteer", "Selenium", "Cheerio", "Axios", "ETL", "Ingestion pipelines", "PDF processing", "pdf-lib", "Deduplication", "Data quality"] },
+        { title: "Frontend", color: colors.frontend, skills: ["React", "Next.js", "React Native", "Expo", "Bootstrap", "WordPress"] },
+        { title: "Artificial Intelligence", color: colors.ai, skills: ["LLMs", "OpenAI API", "RAG", "LangChain", "LangGraph", "Embeddings", "Qdrant", "AI Agents", "n8n", "Prompt Engineering", "Claude Code"] },
         { title: "Cloud & DevOps", color: colors.cloud, skills: ["AWS (ECS Fargate, S3, EFS, EC2)", "Microsoft Azure", "Docker", "Docker Compose", "Kubernetes", "CI/CD", "GitHub Actions", "Git", "Linux"] },
-        { title: "Databases", color: colors.db, skills: ["PostgreSQL", "MySQL", "SQL Server", "SQLite"] },
-        { title: "Tools & Methodologies", color: colors.tools, skills: ["Postman", "SoapUI", "VS Code", "Agile", "Scrum", "Kanban", "Code Review"] },
+        { title: "Databases", color: colors.db, skills: ["PostgreSQL", "MySQL", "Microsoft SQL Server", "SQLite"] },
+        { title: "Tools & Methodologies", color: colors.tools, skills: ["Postman", "SoapUI", "Visual Studio Code", "Agile", "Scrum", "Kanban", "Code Review"] },
       ],
     },
     projects: {
@@ -316,6 +349,7 @@ export const translations: Record<Lang, Translation> = {
       demo: "Live Demo",
       private: "Private project",
       items: [
+        { title: "ChoferYa", desc: "Platform to rent a car or motorcycle for Uber, DiDi, Cabify, Rappi or PedidosYa, or find verified drivers for your vehicle. Nationwide in Argentina with no payment intermediaries." },
         { title: "AI Documents (RAG)", desc: "Intelligent system for querying and analyzing documents with Artificial Intelligence (LLMs, RAG), enabling semantic search." },
         { title: "Sales Management - Saphirus", desc: "Complete point-of-sale and inventory management system with an Offline-First architecture. Works without internet and syncs with the cloud automatically when reconnected." },
         { title: "Stockeate", desc: "Mobile inventory app that scans products directly with the phone, reads and generates delivery notes in real time across multiple branches." },
@@ -330,6 +364,13 @@ export const translations: Record<Lang, Translation> = {
         { title: "Ticket Automation", desc: "Python script that speeds up technical ticket management and reduces manual errors." },
         { title: "Point of Sale", desc: "Java app to record products and sales in a store with local stock control." },
       ],
+    },
+    footer: {
+      role: "Backend / Full Stack Developer · Scraping & Data Engineering",
+      location: "Buenos Aires, Argentina",
+      languages: "Spanish (Native) · English (B1)",
+      rights: "All rights reserved.",
+      downloadCv: "Download CV",
     },
     chat: {
       cta: "Talk to my AI! ✨",
